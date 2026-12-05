@@ -1,0 +1,455 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #faf7f2;
+  color: #2d241e;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 6%;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #c8641e;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+.cart-btn {
+  background: #c8641e;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Hero Banner */
+.hero {
+  background: linear-gradient(rgba(35, 22, 12, 0.65), rgba(35, 22, 12, 0.65)), url('hero-market.jpg') center/cover;
+  color: white;
+  padding: 80px 6%;
+}
+
+.hero-content {
+  max-width: 600px;
+}
+
+.badge {
+  background: rgba(255,255,255,0.2);
+  padding: 5px 12px;
+  border-radius: 15px;
+  font-size: 0.85rem;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  margin: 15px 0;
+}
+
+.hero p {
+  margin-bottom: 25px;
+  line-height: 1.5;
+  color: #f0e6dc;
+}
+
+/* Buttons */
+.btn-primary {
+  display: inline-block;
+  background: #c8641e;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 25px;
+  text-decoration: none;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background: #a64f14;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* Products Grid */
+.container {
+  padding: 50px 6%;
+}
+
+.section-title {
+  font-size: 1.8rem;
+  margin-bottom: 5px;
+}
+
+.section-subtitle {
+  color: #786863;
+  margin-bottom: 30px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.product-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  position: relative;
+  transition: transform 0.25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.discount-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #2e7d32;
+  color: white;
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+.product-card img {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.product-info {
+  padding: 16px;
+}
+
+.vendor {
+  font-size: 0.8rem;
+  color: #8c7b75;
+}
+
+.product-info h3 {
+  font-size: 1.1rem;
+  margin: 6px 0;
+}
+
+.price {
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: #2d241e;
+  margin-bottom: 12px;
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: #999;
+  font-size: 0.9rem;
+  font-weight: normal;
+  margin-left: 5px;
+}
+
+.add-btn {
+  width: 100%;
+  background: #f5ebe0;
+  color: #c8641e;
+  border: 1px solid #c8641e;
+  padding: 8px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.add-btn:hover {
+  background: #c8641e;
+  color: white;
+}
+
+/* Cart Popup Modal */
+.modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 200;
+}
+
+.hidden {
+  display: none;
+}
+
+.modal-box {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.cart-list {
+  margin: 15px 0;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.cart-list p {
+  padding: 6px 0;
+  border-bottom: 1px dashed #eee;
+}
+
+.cart-total-box {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  text-align: right;
+}
+
+.cod-form input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+
+/* Vendors Section */
+.vendor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.vendor-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.vendor-avatar {
+  font-size: 2rem;
+  background: #f5ebe0;
+  padding: 12px;
+  border-radius: 50%;
+}
+
+.vendor-card h3 {
+  margin-bottom: 6px;
+  font-size: 1.1rem;
+}
+
+.vendor-card p {
+  font-size: 0.9rem;
+  color: #665853;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.vendor-tag {
+  font-size: 0.8rem;
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+/* Green Seller Banner */
+.seller-banner {
+  background: #2e6f40;
+  color: white;
+  padding: 35px 40px;
+  border-radius: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.seller-banner h2 {
+  margin-bottom: 6px;
+}
+
+.seller-banner p {
+  color: #d8eadc;
+}
+
+.btn-light {
+  background: white;
+  color: #2e6f40;
+  padding: 12px 24px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Footer */
+.footer {
+  background: #231914;
+  color: #e6dcd5;
+  padding: 50px 6% 20px;
+  margin-top: 40px;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid #3d2e26;
+}
+
+.footer h3, .footer h4 {
+  color: white;
+  margin-bottom: 12px;
+}
+
+.footer a {
+  display: block;
+  color: #cbbcb2;
+  text-decoration: none;
+  margin-bottom: 8px;
+}
+
+.footer a:hover {
+  color: #c8641e;
+}
+
+.footer p {
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.85rem;
+  color: #9e8e84;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN (TABLET & MOBILE)
+========================================= */
+
+/* 1. Tablet View (768px se 1024px tak) */
+@media (max-width: 1024px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr); /* 4 ki jagah 2-2 cards */
+    gap: 20px;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+}
+
+/* 2. Mobile View (600px se chhoti screen par) */
+@media (max-width: 600px) {
+  /* Navbar ko compact aur wrap karna */
+  .navbar {
+    padding: 12px 4%;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .nav-links {
+    gap: 12px;
+    font-size: 0.9rem;
+  }
+
+  /* Hero section ki padding aur heading size chhota karna */
+  .hero {
+    padding: 50px 5%;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  /* Products ko 1 column mein dikhana taaki card bada aur clear dikhe */
+  .product-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .product-card img {
+    height: 210px;
+  }
+
+  /* Vendors aur Footer ko single column mein stack karna */
+  .vendor-grid,
+  .footer-content {
+    grid-template-columns: 1fr;
+  }
+
+  /* Green Seller Banner ko center align karna */
+  .seller-banner {
+    padding: 25px 20px;
+    text-align: center;
+    justify-content: center;
+  }
+
+  /* Cart Popup Modal mobile screen par fit rahe */
+  .modal-box {
+    width: 92%;
+    padding: 20px;
+  }
+}

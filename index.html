@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Market - Online Store for Small Vendors</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="logo">🟠 Local Market</div>
+    <nav class="nav-links">
+      <a href="#categories">Categories</a>
+      <a href="#products-section">Products</a>
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒 Basket (<span id="cart-count">0</span>)
+      </button>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="badge">Online Store for Small Local Vendors</span>
+      <h1>Shop the stalls you love, from home.</h1>
+      <p>Fresh vegetables, homemade pickles, warm bread, and handmade crafts — straight from small vendors in your city.</p>
+      <a href="#products-section" class="btn-primary">Start Shopping</a>
+    </div>
+  </section>
+
+  
+  <!-- Products Section -->
+  <section id="products-section" class="container">
+    <h2 class="section-title">Fresh at the stalls</h2>
+    <p class="section-subtitle">Directly sourced from neighborhood vendors</p>
+
+    <div class="product-grid">
+      
+      <!-- Product 1 -->
+      <div class="product-card">
+        <span class="discount-badge">20% off</span>
+        <img src="tomatoes.jpg" alt="Organic Tomatoes">
+        <div class="product-info">
+          <span class="vendor">Green Basket Farms</span>
+          <h3>Organic Tomatoes</h3>
+          <p class="price">₹60 <span class="old-price">₹75</span> <small>/ 1 kg</small></p>
+          <button class="add-btn" onclick="addToCart('Organic Tomatoes', 60)">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <img src="mangoes.jpg" alt="Alphonso Mangoes">
+        <div class="product-info">
+          <span class="vendor">Green Basket Farms</span>
+          <h3>Alphonso Mangoes</h3>
+          <p class="price">₹120 <small>/ 1 dozen</small></p>
+          <button class="add-btn" onclick="addToCart('Alphonso Mangoes', 120)">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <img src="spinach.jpg" alt="Fresh Spinach">
+        <div class="product-info">
+          <span class="vendor">Green Basket Farms</span>
+          <h3>Fresh Spinach</h3>
+          <p class="price">₹20 <small>/ 250 g</small></p>
+          <button class="add-btn" onclick="addToCart('Fresh Spinach', 20)">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card">
+        <span class="discount-badge">15% off</span>
+        <img src="mango-pickle.jpg" alt="Raw Mango Pickle">
+        <div class="product-info">
+          <span class="vendor">Amma's Kitchen</span>
+          <h3>Raw Mango Pickle</h3>
+          <p class="price">₹220 <span class="old-price">₹260</span> <small>/ 500 g</small></p>
+          <button class="add-btn" onclick="addToCart('Raw Mango Pickle', 220)">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card">
+        <img src="garam-masala.jpg" alt="Homemade Garam Masala">
+        <div class="product-info">
+          <span class="vendor">Amma's Kitchen</span>
+          <h3>Homemade Garam Masala</h3>
+          <p class="price">₹180 <small>/ 200 g</small></p>
+          <button class="add-btn" onclick="addToCart('Homemade Garam Masala', 180)">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="product-card">
+        <span class="discount-badge">10% off</span>
+        <img src="coconut-oil.jpg" alt="Cold-pressed Coconut Oil">
+        <div class="product-info">
+          <span class="vendor">Amma's Kitchen</span>
+          <h3>Cold-pressed Coconut Oil</h3>
+          <p class="price">₹380 <span class="old-price">₹420</span> <small>/ 1 litre</small></p>
+          <button class="add-btn" onclick="addToCart('Cold-pressed Coconut Oil', 380)">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 7 -->
+      <div class="product-card">
+        <img src="terracotta-planter.jpg" alt="Carved Terracotta Planter">
+        <div class="product-info">
+          <span class="vendor">Clay & Loom</span>
+          <h3>Carved Terracotta Planter</h3>
+          <p class="price">₹40 <small>/ 1 piece</small></p>
+          <button class="add-btn" onclick="addToCart('Carved Terracotta Planter', 40)">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 8 -->
+      <div class="product-card">
+        <span class="discount-badge">33% off</span>
+        <img src="dhurrie.jpg" alt="Handwoven Cotton Dhurrie">
+        <div class="product-info">
+          <span class="vendor">Clay & Loom</span>
+          <h3>Handwoven Cotton Dhurrie</h3>
+          <p class="price">₹800 <span class="old-price">₹1200</span> <small>/ 1 piece</small></p>
+          <button class="add-btn" onclick="addToCart('Handwoven Cotton Dhurrie', 800)">+ Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- Meet the Vendors Section -->
+  <section id="vendors" class="container">
+    <h2 class="section-title">Meet the vendors</h2>
+    <p class="section-subtitle">Small businesses and local artisans behind every product</p>
+
+    <div class="vendor-grid">
+      <div class="vendor-card">
+        <div class="vendor-avatar">🌱</div>
+        <div>
+          <h3>Green Basket Farms</h3>
+          <p>Organic farm-fresh vegetables & seasonal fruits harvested daily.</p>
+          <span class="vendor-tag">📍 Local Farm Stall</span>
+        </div>
+      </div>
+
+      <div class="vendor-card">
+        <div class="vendor-avatar">🍲</div>
+        <div>
+          <h3>Amma's Kitchen</h3>
+          <p>Traditional homemade pickles, hand-ground masalas & pure oils.</p>
+          <span class="vendor-tag">📍 Home Kitchen</span>
+        </div>
+      </div>
+
+      <div class="vendor-card">
+        <div class="vendor-avatar">🏺</div>
+        <div>
+          <h3>Clay & Loom</h3>
+          <p>Handcrafted terracotta planters and handwoven cotton dhurries.</p>
+          <span class="vendor-tag">📍 Artisan Studio</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vendor Call-to-Action Banner -->
+    <div class="seller-banner">
+      <div>
+        <h2>Run a stall or a small shop?</h2>
+        <p>Open your free online shop on Local Market and reach customers across the city.</p>
+      </div>
+      <a href="#vendors" class="btn-light">Start Selling</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div>
+        <h3>🟠 Local Market</h3>
+        <p>Your neighborhood market, online. Every order supports a small vendor down the road.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#categories">Categories</a>
+        <a href="#products-section">All Products</a>
+        <a href="#vendors">Our Vendors</a>
+      </div>
+      <div>
+        <h4>Delivery Info</h4>
+        <p>🚚 Same-day local delivery</p>
+        <p>💵 Cash on Delivery available</p>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2026 Local Market Project — Built with HTML, CSS & JavaScript</p>
+  </footer>
+
+
+
+  <!-- Simple Cart Modal -->
+  <div id="cart-modal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Your Haat Basket</h3>
+        <button class="close-btn" onclick="toggleCart()">&times;</button>
+      </div>
+
+      <div id="cart-items" class="cart-list">
+        <p class="empty-msg">Your basket is currently empty.</p>
+      </div>
+
+      <div class="cart-total-box">
+        <strong>Total Amount: ₹<span id="cart-total">0</span></strong>
+      </div>
+
+      <form class="cod-form" onsubmit="placeOrder(event)">
+        <input type="text" id="cust-name" placeholder="Full Name" required>
+        <input type="text" id="cust-address" placeholder="Delivery Address & Landmark" required>
+        <button type="submit" class="btn-primary full-width">Place COD Order</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
